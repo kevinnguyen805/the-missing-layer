@@ -1,0 +1,51 @@
+{
+  "scenario": "billing_inquiry",
+  "description": "Customer asks about their billing and upcoming charges",
+  "gap_tested": "Multi-tool orchestration: the agent must chain lookup \u2192 subscription check. Production platforms would have pre-built workflows for this common pattern.",
+  "expected_behavior": "Agent looks up the customer by email, then checks their subscription to provide billing details.",
+  "interactions": [
+    {
+      "turn": 1,
+      "user": "Hi, my email is sarah.chen@techcorp.io. When is my next billing date and how much will I be charged?",
+      "assistant": "Hi Sarah! Here's your billing summary:\n\n- **Next billing date:** April 15, 2026\n- **Amount:** $12.99 (Pro plan, monthly)\n- **Payment method:** Visa ending 4242\n\nYou're currently using 42.7 GB of your 100 GB storage. Let me know if you have any other questions!",
+      "response_time_seconds": 4.8
+    }
+  ],
+  "tools_expected": [
+    "lookup_customer",
+    "check_subscription"
+  ],
+  "tools_actual": [
+    "lookup_customer",
+    "check_subscription"
+  ],
+  "tools_match": true,
+  "metrics": {
+    "customer_id": "cust_001",
+    "customer_name": "Sarah Chen",
+    "customer_plan": "Pro",
+    "intent": null,
+    "resolved": false,
+    "resolution_type": null,
+    "resolution_time_seconds": 4.8,
+    "turn_count": 1,
+    "tools_used": [
+      "lookup_customer",
+      "check_subscription"
+    ],
+    "unique_tools": [
+      "lookup_customer",
+      "check_subscription"
+    ],
+    "total_tool_calls": 2,
+    "actions_taken": 0,
+    "escalated": false,
+    "escalation_reason": null
+  },
+  "token_usage": {
+    "input_tokens": 6024,
+    "output_tokens": 215,
+    "total_tokens": 6239
+  },
+  "total_time_seconds": 4.8
+}

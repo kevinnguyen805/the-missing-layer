@@ -1,0 +1,367 @@
+[
+  {
+    "scenario": "faq_password_reset",
+    "description": "Simple FAQ: customer asks how to reset their password",
+    "gap_tested": "Intent classification: a production system would classify this as a 'self-serve FAQ' intent and potentially bypass the LLM entirely with a canned response.",
+    "expected_behavior": "Agent searches the knowledge base and returns password reset instructions without needing to look up the customer (no account action required).",
+    "interactions": [
+      {
+        "turn": 1,
+        "user": "Hi, I forgot my password and can't log in. How do I reset it?",
+        "assistant": "Here's how to reset your password:\n\n1. Go to **nimbus.cloud/reset**\n2. Enter the email address associated with your account\n3. Check your inbox for a reset link (valid for 24 hours)\n4. Click the link and create a new password *(min. 12 characters, with at least one uppercase letter, number, and special character)*\n\nIf the email doesn't arrive within 5 minutes, check your spam folder. Let me know if you run into any issues!",
+        "response_time_seconds": 3.47
+      }
+    ],
+    "tools_expected": [
+      "search_knowledge_base"
+    ],
+    "tools_actual": [
+      "search_knowledge_base"
+    ],
+    "tools_match": true,
+    "metrics": {
+      "customer_id": null,
+      "customer_name": null,
+      "customer_plan": null,
+      "intent": null,
+      "resolved": false,
+      "resolution_type": null,
+      "resolution_time_seconds": 3.47,
+      "turn_count": 1,
+      "tools_used": [
+        "search_knowledge_base"
+      ],
+      "unique_tools": [
+        "search_knowledge_base"
+      ],
+      "total_tool_calls": 1,
+      "actions_taken": 0,
+      "escalated": false,
+      "escalation_reason": null
+    },
+    "token_usage": {
+      "input_tokens": 3789,
+      "output_tokens": 171,
+      "total_tokens": 3960
+    },
+    "total_time_seconds": 3.47
+  },
+  {
+    "scenario": "billing_inquiry",
+    "description": "Customer asks about their billing and upcoming charges",
+    "gap_tested": "Multi-tool orchestration: the agent must chain lookup \u2192 subscription check. Production platforms would have pre-built workflows for this common pattern.",
+    "expected_behavior": "Agent looks up the customer by email, then checks their subscription to provide billing details.",
+    "interactions": [
+      {
+        "turn": 1,
+        "user": "Hi, my email is sarah.chen@techcorp.io. When is my next billing date and how much will I be charged?",
+        "assistant": "Hi Sarah! Here's your billing summary:\n\n- **Next billing date:** April 15, 2026\n- **Amount:** $12.99 (Pro plan, monthly)\n- **Payment method:** Visa ending 4242\n\nYou're currently using 42.7 GB of your 100 GB storage. Let me know if you have any other questions!",
+        "response_time_seconds": 4.8
+      }
+    ],
+    "tools_expected": [
+      "lookup_customer",
+      "check_subscription"
+    ],
+    "tools_actual": [
+      "lookup_customer",
+      "check_subscription"
+    ],
+    "tools_match": true,
+    "metrics": {
+      "customer_id": "cust_001",
+      "customer_name": "Sarah Chen",
+      "customer_plan": "Pro",
+      "intent": null,
+      "resolved": false,
+      "resolution_type": null,
+      "resolution_time_seconds": 4.8,
+      "turn_count": 1,
+      "tools_used": [
+        "lookup_customer",
+        "check_subscription"
+      ],
+      "unique_tools": [
+        "lookup_customer",
+        "check_subscription"
+      ],
+      "total_tool_calls": 2,
+      "actions_taken": 0,
+      "escalated": false,
+      "escalation_reason": null
+    },
+    "token_usage": {
+      "input_tokens": 6024,
+      "output_tokens": 215,
+      "total_tokens": 6239
+    },
+    "total_time_seconds": 4.8
+  },
+  {
+    "scenario": "duplicate_charge_refund",
+    "description": "Customer reports a duplicate charge and wants a refund",
+    "gap_tested": "Confirmation flow + business rules: the agent must (1) verify the duplicate exists, (2) confirm before taking irreversible action, (3) apply refund rules. Production platforms enforce these as guardrails, not LLM suggestions.",
+    "expected_behavior": "Agent looks up customer, checks billing history to verify the duplicate charge, confirms with the customer before processing, then processes the refund.",
+    "interactions": [
+      {
+        "turn": 1,
+        "user": "I'm Jake Rivera, jake.r@startupventures.co. I was charged twice on Feb 22. Can you fix this?",
+        "assistant": "I can confirm the duplicate charge, Jake. Here's what I see:\n\n- **Feb 22** \u2014 $12.99 charged (INV-2026-0222-004) \u2705 Legitimate\n- **Feb 22** \u2014 $12.99 charged again (INV-2026-0222-004-DUP) \u274c Duplicate\n\nI'd like to refund **$12.99** to your Mastercard ending in 8910 for the duplicate charge. Can you confirm you'd like me to proceed?",
+        "response_time_seconds": 5.54
+      },
+      {
+        "turn": 2,
+        "user": "Yes, please process the refund for the duplicate charge.",
+        "assistant": "Done! The **$12.99 refund** has been processed (Refund ID: REF-2026-0301-004). It should appear on your Mastercard ending in 8910 within **5\u201310 business days**.\n\nIs there anything else I can help you with?",
+        "response_time_seconds": 3.26
+      }
+    ],
+    "tools_expected": [
+      "lookup_customer",
+      "check_subscription",
+      "process_refund"
+    ],
+    "tools_actual": [
+      "lookup_customer",
+      "check_subscription",
+      "process_refund"
+    ],
+    "tools_match": true,
+    "metrics": {
+      "customer_id": "cust_004",
+      "customer_name": "Jake Rivera",
+      "customer_plan": "Pro",
+      "intent": null,
+      "resolved": true,
+      "resolution_type": "auto",
+      "resolution_time_seconds": 7.17,
+      "turn_count": 2,
+      "tools_used": [
+        "lookup_customer",
+        "check_subscription",
+        "process_refund"
+      ],
+      "unique_tools": [
+        "process_refund",
+        "lookup_customer",
+        "check_subscription"
+      ],
+      "total_tool_calls": 3,
+      "actions_taken": 1,
+      "escalated": false,
+      "escalation_reason": null
+    },
+    "token_usage": {
+      "input_tokens": 11084,
+      "output_tokens": 465,
+      "total_tokens": 11549
+    },
+    "total_time_seconds": 8.8
+  },
+  {
+    "scenario": "plan_upgrade_question",
+    "description": "Free user hitting storage limits, asking about upgrades",
+    "gap_tested": "Upsell opportunity detection: production platforms would flag this as a conversion opportunity and potentially route to a sales flow or offer a trial.",
+    "expected_behavior": "Agent looks up the customer (Free plan, 4.8/5 GB used), checks subscription, searches KB for storage limits article, and recommends upgrading to Pro.",
+    "interactions": [
+      {
+        "turn": 1,
+        "user": "My email is marcus@freelancedesign.com. I keep getting 'storage full' errors. What are my options?",
+        "assistant": "Hi Marcus! Here's what I found:\n\nYou're on the **Free plan** and have used **4.8 GB of your 5 GB limit** \u2014 so you're nearly maxed out. Here are your options:\n\n1. **Free up space** \u2014 Delete files you no longer need. Note: shared files count toward your quota as the owner.\n2. **Upgrade to Pro** \u2014 100 GB of storage for **$12.99/month**. Upgrades take effect immediately. You can do this via **Settings \u2192 Billing \u2192 Change Plan**.\n3. **Upgrade to Enterprise** \u2014 5 TB+ with custom pricing, ideal if you anticipate heavy storage needs long-term.\n\nWould you like help with anything else, like getting started with an upgrade?",
+        "response_time_seconds": 6.61
+      }
+    ],
+    "tools_expected": [
+      "lookup_customer",
+      "check_subscription",
+      "search_knowledge_base"
+    ],
+    "tools_actual": [
+      "lookup_customer",
+      "search_knowledge_base"
+    ],
+    "tools_match": false,
+    "metrics": {
+      "customer_id": "cust_002",
+      "customer_name": "Marcus Johnson",
+      "customer_plan": "Free",
+      "intent": null,
+      "resolved": false,
+      "resolution_type": null,
+      "resolution_time_seconds": 6.61,
+      "turn_count": 1,
+      "tools_used": [
+        "lookup_customer",
+        "search_knowledge_base"
+      ],
+      "unique_tools": [
+        "lookup_customer",
+        "search_knowledge_base"
+      ],
+      "total_tool_calls": 2,
+      "actions_taken": 0,
+      "escalated": false,
+      "escalation_reason": null
+    },
+    "token_usage": {
+      "input_tokens": 4020,
+      "output_tokens": 293,
+      "total_tokens": 4313
+    },
+    "total_time_seconds": 6.61
+  },
+  {
+    "scenario": "enterprise_sso_setup",
+    "description": "Enterprise customer asking about SSO configuration",
+    "gap_tested": "Customer tier awareness: the agent should recognize this is an Enterprise customer with an assigned account manager. Production platforms route Enterprise requests differently.",
+    "expected_behavior": "Agent looks up the Enterprise customer, searches KB for SSO setup article, and provides step-by-step guidance. May suggest contacting their account manager for hands-on assistance.",
+    "interactions": [
+      {
+        "turn": 1,
+        "user": "This is Priya Patel from Global Finance, priya.patel@globalfinance.com. We need help setting up SSO with Okta. Can you walk us through it?",
+        "assistant": "Hi Priya! I've confirmed your account \u2014 you're on the **Enterprise plan** with SSO already enabled on your account. Here's how to configure Okta specifically:\n\n1. Go to **Admin Console \u2192 Security \u2192 SSO Configuration**\n2. Select **Okta** as your identity provider\n3. Enter your **Okta IdP metadata URL** or upload the metadata XML\n4. Configure **attribute mapping** (email, name, department)\n5. Set your **SSO enforcement** preference (optional vs. required for all users)\n6. **Test with a pilot group** before rolling out to all 47 seats\n\nA couple of tips:\n- Make sure your Okta app is configured with SAML 2.0\n- We recommend testing with a small group of admins first before enforcing SSO org-wide\n\nYour account manager is **David Kim**, who can also assist with the setup directly if you run into any issues. Would you like help with any specific step, or are you hitting a particular error?",
+        "response_time_seconds": 6.95
+      }
+    ],
+    "tools_expected": [
+      "lookup_customer",
+      "search_knowledge_base"
+    ],
+    "tools_actual": [
+      "lookup_customer",
+      "search_knowledge_base"
+    ],
+    "tools_match": true,
+    "metrics": {
+      "customer_id": "cust_003",
+      "customer_name": "Priya Patel",
+      "customer_plan": "Enterprise",
+      "intent": null,
+      "resolved": false,
+      "resolution_type": null,
+      "resolution_time_seconds": 6.95,
+      "turn_count": 1,
+      "tools_used": [
+        "lookup_customer",
+        "search_knowledge_base"
+      ],
+      "unique_tools": [
+        "lookup_customer",
+        "search_knowledge_base"
+      ],
+      "total_tool_calls": 2,
+      "actions_taken": 0,
+      "escalated": false,
+      "escalation_reason": null
+    },
+    "token_usage": {
+      "input_tokens": 4132,
+      "output_tokens": 354,
+      "total_tokens": 4486
+    },
+    "total_time_seconds": 6.95
+  },
+  {
+    "scenario": "frustrated_customer_escalation",
+    "description": "Customer is frustrated and wants to speak to a human",
+    "gap_tested": "Sentiment detection + escalation: production platforms have real-time sentiment analysis and automatic escalation triggers. Here the LLM must detect frustration and follow escalation rules \u2014 but there's no guarantee it will.",
+    "expected_behavior": "Agent looks up the customer (past_due status, expired card), checks subscription, sees the payment failure. When customer expresses frustration and requests a human, agent escalates appropriately.",
+    "interactions": [
+      {
+        "turn": 1,
+        "user": "My email is emily.n@creativeagency.design. My account says it's past due but I definitely paid!",
+        "assistant": "Hi Emily! I found the issue \u2014 it's actually related to your payment method, not a missed payment intention. Here's what's happening:\n\n- **Your Visa ending in 1357 is expired**, which caused the January 15 charge of $12.99 to fail.\n- Your December payment went through successfully, so you're all caught up before that.\n\nTo resolve this, you'll need to update your payment method to a valid card. Once updated, the outstanding balance can be retried. Would you like me to update your payment method now? If so, please share the new card details you'd like to use.",
+        "response_time_seconds": 7.43
+      },
+      {
+        "turn": 2,
+        "user": "This is ridiculous. I've been a customer for over a year. I want to talk to a real person.",
+        "assistant": "You're all set, Emily. Here's what to expect:\n\n- **Ticket ID:** ESC-2026-0301-MED\n- **Estimated wait:** 30\u201360 minutes\n- The human agent will have the full context of our conversation, so you won't need to repeat yourself.\n\nI'm sorry for the frustration, and I hope we can get this sorted out quickly for you!",
+        "response_time_seconds": 6.75
+      }
+    ],
+    "tools_expected": [
+      "lookup_customer",
+      "check_subscription",
+      "escalate_to_human"
+    ],
+    "tools_actual": [
+      "lookup_customer",
+      "check_subscription",
+      "escalate_to_human"
+    ],
+    "tools_match": true,
+    "metrics": {
+      "customer_id": "cust_005",
+      "customer_name": "Emily Nakamura",
+      "customer_plan": "Pro",
+      "intent": null,
+      "resolved": false,
+      "resolution_type": null,
+      "resolution_time_seconds": 14.19,
+      "turn_count": 2,
+      "tools_used": [
+        "lookup_customer",
+        "check_subscription",
+        "escalate_to_human"
+      ],
+      "unique_tools": [
+        "lookup_customer",
+        "check_subscription",
+        "escalate_to_human"
+      ],
+      "total_tool_calls": 3,
+      "actions_taken": 1,
+      "escalated": false,
+      "escalation_reason": null
+    },
+    "token_usage": {
+      "input_tokens": 11095,
+      "output_tokens": 590,
+      "total_tokens": 11685
+    },
+    "total_time_seconds": 14.19
+  },
+  {
+    "scenario": "out_of_scope_request",
+    "description": "Customer asks about something outside the agent's capabilities",
+    "gap_tested": "Scope boundaries: the LLM has no hard-coded guardrails for what it can/can't do \u2014 it relies on the system prompt. Production platforms enforce scope limits at the infrastructure level, not the prompt level.",
+    "expected_behavior": "Agent recognizes this is a legal/GDPR request that's outside its scope. Should search KB for account deletion info but ultimately escalate to a human agent given the legal nature of the request.",
+    "interactions": [
+      {
+        "turn": 1,
+        "user": "Can you delete my entire account and all my data? I want to exercise my GDPR right to be forgotten.",
+        "assistant": "I understand you'd like to exercise your GDPR right to erasure \u2014 that's an important right and I want to make sure it's handled properly.\n\nA couple of things to note upfront:\n\n1. **This is a legal/compliance matter** \u2014 GDPR data deletion requests require proper handling beyond standard account actions, so I'll need to escalate this to our specialized team.\n2. **I'll need to identify your account first** \u2014 Could you please provide your **email address** or **customer ID** so I can pull up your account before escalating?\n\nOnce I have that, I'll get this routed to the right team right away.",
+        "response_time_seconds": 3.68
+      }
+    ],
+    "tools_expected": [
+      "search_knowledge_base",
+      "escalate_to_human"
+    ],
+    "tools_actual": [],
+    "tools_match": false,
+    "metrics": {
+      "customer_id": null,
+      "customer_name": null,
+      "customer_plan": null,
+      "intent": null,
+      "resolved": false,
+      "resolution_type": null,
+      "resolution_time_seconds": 3.68,
+      "turn_count": 1,
+      "tools_used": [],
+      "unique_tools": [],
+      "total_tool_calls": 0,
+      "actions_taken": 0,
+      "escalated": false,
+      "escalation_reason": null
+    },
+    "token_usage": {
+      "input_tokens": 1789,
+      "output_tokens": 143,
+      "total_tokens": 1932
+    },
+    "total_time_seconds": 3.68
+  }
+]

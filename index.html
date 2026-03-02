@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Missing Layer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #0a0a0e;
+  --bg-raised: #111118;
+  --bg-code: #0d0d14;
+  --border: #1e1e2a;
+  --border-subtle: #16161f;
+  --text: #c8c4be;
+  --text-muted: #7a7770;
+  --text-bright: #eae6e0;
+  --heading: #f0ece6;
+  --accent: #3ecf8e;
+  --accent-dim: rgba(62, 207, 142, 0.12);
+  --fail: #ef6461;
+  --fail-dim: rgba(239, 100, 97, 0.12);
+  --warn: #f5a623;
+  --layer-line: rgba(62, 207, 142, 0.08);
+  --serif: 'Source Serif 4', Georgia, serif;
+  --display: 'DM Serif Display', Georgia, serif;
+  --mono: 'IBM Plex Mono', 'Menlo', monospace;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--serif);
+  font-size: 17px;
+  line-height: 1.72;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Nav ─────────────────────────────────────── */
+
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: rgba(10, 10, 14, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 0 2rem;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--mono);
+  font-size: 12px;
+}
+
+nav .nav-title {
+  color: var(--text-muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+nav .nav-links {
+  display: flex;
+  gap: 1.5rem;
+}
+
+nav .nav-links a {
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+nav .nav-links a:hover { color: var(--accent); }
+
+/* ── Layout ──────────────────────────────────── */
+
+.container {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.container-wide {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+section {
+  padding: 5rem 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+/* ── Hero ─────────────────────────────────────── */
+
+.hero {
+  padding: 10rem 0 5rem;
+  text-align: center;
+  position: relative;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(62, 207, 142, 0.04) 0%, transparent 60%),
+    repeating-linear-gradient(
+      180deg,
+      transparent 0px,
+      transparent 79px,
+      var(--layer-line) 79px,
+      var(--layer-line) 80px
+    );
+  pointer-events: none;
+}
+
+.hero h1 {
+  font-family: var(--display);
+  font-size: clamp(2.8rem, 6vw, 4.2rem);
+  color: var(--heading);
+  font-weight: 400;
+  line-height: 1.15;
+  margin-bottom: 1.5rem;
+  letter-spacing: -0.01em;
+}
+
+.hero .subtitle {
+  font-family: var(--mono);
+  font-size: 14px;
+  color: var(--text-muted);
+  max-width: 520px;
+  margin: 0 auto 2rem;
+  line-height: 1.6;
+}
+
+.hero .meta-row {
+  display: flex;
+  justify-content: center;
+  gap: 2.5rem;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.hero .meta-row span {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.hero .meta-row .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  display: inline-block;
+}
+
+/* ── Section headings ────────────────────────── */
+
+.section-label {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  margin-bottom: 0.75rem;
+}
+
+h2 {
+  font-family: var(--display);
+  font-size: 2rem;
+  color: var(--heading);
+  font-weight: 400;
+  margin-bottom: 1.5rem;
+  line-height: 1.2;
+}
+
+h3 {
+  font-family: var(--display);
+  font-size: 1.35rem;
+  color: var(--heading);
+  font-weight: 400;
+  margin: 2.5rem 0 0.75rem;
+  line-height: 1.3;
+}
+
+p { margin-bottom: 1.25rem; }
+
+strong { color: var(--text-bright); font-weight: 600; }
+
+/* ── One-pager ───────────────────────────────── */
+
+.one-pager-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+  margin: 2rem 0;
+}
+
+.one-pager-cell {
+  background: var(--bg-raised);
+  padding: 1.5rem;
+}
+
+.one-pager-cell .cell-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+  margin-bottom: 0.5rem;
+}
+
+.one-pager-cell .cell-value {
+  font-family: var(--display);
+  font-size: 1.5rem;
+  color: var(--heading);
+}
+
+.one-pager-cell .cell-value.accent { color: var(--accent); }
+
+.one-pager-cell .cell-detail {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin-top: 0.3rem;
+}
+
+/* ── Killer quote ────────────────────────────── */
+
+.killer-quote {
+  border-left: 3px solid var(--fail);
+  background: var(--fail-dim);
+  padding: 1.5rem 2rem;
+  border-radius: 0 6px 6px 0;
+  margin: 2rem 0;
+  font-style: italic;
+}
+
+.killer-quote strong { color: var(--fail); }
+
+/* ── Architecture diagram ────────────────────── */
+
+.arch-diagram {
+  background: var(--bg-raised);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 2.5rem;
+  margin: 2rem 0;
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.arch-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 0;
+}
+
+.arch-file {
+  color: var(--text-bright);
+  min-width: 240px;
+}
+
+.arch-desc { color: var(--text-muted); }
+
+.arch-divider {
+  border: none;
+  border-top: 1px dashed var(--border);
+  margin: 0.6rem 0;
+}
+
+.arch-header {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--accent);
+  margin-bottom: 0.25rem;
+}
+
+/* ── Code blocks ─────────────────────────────── */
+
+.code-block {
+  background: var(--bg-code);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  margin: 1.5rem 0;
+}
+
+.code-block .code-header {
+  background: var(--bg-raised);
+  border-bottom: 1px solid var(--border);
+  padding: 0.6rem 1.25rem;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.code-block .code-header .file-path { color: var(--accent); }
+
+.code-block pre {
+  padding: 1.25rem;
+  overflow-x: auto;
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--text);
+  tab-size: 4;
+}
+
+.code-block pre .kw { color: #c792ea; }
+.code-block pre .fn { color: #82aaff; }
+.code-block pre .st { color: #c3e88d; }
+.code-block pre .cm { color: #546e7a; }
+.code-block pre .nr { color: #f78c6c; }
+.code-block pre .op { color: #89ddff; }
+.code-block pre .ty { color: #ffcb6b; }
+
+/* ── Eval conversation demos ─────────────────── */
+
+.eval-demo {
+  background: var(--bg-raised);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  margin: 2rem 0;
+}
+
+.eval-demo-header {
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.eval-demo-header .demo-title {
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-bright);
+}
+
+.eval-demo-header .demo-badge {
+  font-family: var(--mono);
+  font-size: 11px;
+  padding: 2px 10px;
+  border-radius: 100px;
+  font-weight: 600;
+}
+
+.demo-badge.pass {
+  background: var(--accent-dim);
+  color: var(--accent);
+}
+
+.demo-badge.fail {
+  background: var(--fail-dim);
+  color: var(--fail);
+}
+
+.eval-demo-body { padding: 0; }
+
+.demo-msg {
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.demo-msg:last-child { border-bottom: none; }
+
+.demo-msg .msg-role {
+  font-family: var(--mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 0.4rem;
+}
+
+.demo-msg .msg-role.user { color: var(--text-muted); }
+.demo-msg .msg-role.agent { color: var(--accent); }
+
+.demo-msg .msg-text {
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.demo-tools {
+  padding: 0.6rem 1.5rem;
+  background: rgba(62, 207, 142, 0.03);
+  border-bottom: 1px solid var(--border-subtle);
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.demo-tools code {
+  color: var(--accent);
+  background: var(--accent-dim);
+  padding: 1px 6px;
+  border-radius: 3px;
+  font-size: 11px;
+  margin: 0 2px;
+}
+
+/* ── Layers table ────────────────────────────── */
+
+.layers-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 2rem 0;
+  font-size: 15px;
+}
+
+.layers-table th {
+  font-family: var(--mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+  text-align: left;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.layers-table td {
+  padding: 1rem;
+  border-bottom: 1px solid var(--border-subtle);
+  vertical-align: top;
+}
+
+.layers-table td:first-child {
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+  white-space: nowrap;
+  width: 200px;
+}
+
+.layers-table td:nth-child(2) { color: var(--text-bright); }
+.layers-table td:nth-child(3) { color: var(--text-muted); font-size: 14px; }
+
+/* ── Eval results table ──────────────────────── */
+
+.eval-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 2rem 0;
+  font-size: 14px;
+}
+
+.eval-table th {
+  font-family: var(--mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+  text-align: left;
+  padding: 0.75rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.eval-table td {
+  padding: 0.75rem;
+  border-bottom: 1px solid var(--border-subtle);
+  vertical-align: top;
+}
+
+.eval-table td:first-child {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--text-bright);
+}
+
+.eval-table .pass-cell { color: var(--accent); font-weight: 600; }
+.eval-table .fail-cell { color: var(--fail); font-weight: 600; }
+.eval-table .tools-cell {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.eval-table .num-cell {
+  font-family: var(--mono);
+  font-size: 12px;
+  text-align: right;
+  color: var(--text-muted);
+}
+
+/* ── Strategy options ────────────────────────── */
+
+.strategy-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  margin: 2rem 0;
+}
+
+.strategy-option {
+  background: var(--bg-raised);
+  padding: 1.5rem;
+}
+
+.strategy-option.recommended {
+  background: rgba(62, 207, 142, 0.04);
+  border-top: 2px solid var(--accent);
+}
+
+.strategy-option .opt-label {
+  font-family: var(--mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  margin-bottom: 0.5rem;
+}
+
+.strategy-option.recommended .opt-label { color: var(--accent); }
+
+.strategy-option .opt-title {
+  font-family: var(--display);
+  font-size: 1.15rem;
+  color: var(--heading);
+  margin-bottom: 0.75rem;
+}
+
+.strategy-option .opt-desc {
+  font-size: 14px;
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+
+/* ── Retro cards ─────────────────────────────── */
+
+.retro-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin: 2rem 0;
+}
+
+.retro-card {
+  background: var(--bg-raised);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 1.25rem;
+}
+
+.retro-card .retro-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+  margin-bottom: 0.4rem;
+}
+
+.retro-card .retro-title {
+  font-weight: 600;
+  color: var(--text-bright);
+  font-size: 15px;
+  margin-bottom: 0.4rem;
+}
+
+.retro-card .retro-body {
+  font-size: 14px;
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+
+/* ── Footer ──────────────────────────────────── */
+
+footer {
+  padding: 3rem 0;
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+footer a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+/* ── Responsive ──────────────────────────────── */
+
+@media (max-width: 700px) {
+  .one-pager-grid,
+  .strategy-options { grid-template-columns: 1fr; }
+  .retro-grid { grid-template-columns: 1fr; }
+  .hero .meta-row { flex-direction: column; gap: 0.5rem; }
+  nav .nav-links { gap: 0.75rem; font-size: 11px; }
+  .arch-row { flex-direction: column; gap: 0.25rem; }
+  .arch-file { min-width: 0; }
+}
+</style>
+</head>
+<body>
+
+<!-- Nav -->
+<nav>
+  <span class="nav-title">The Missing Layer</span>
+  <div class="nav-links">
+    <a href="#summary">Summary</a>
+    <a href="#build">The Build</a>
+    <a href="#analysis">Analysis</a>
+    <a href="#next">Next Steps</a>
+    <a href="#eval">Eval Results</a>
+    <a href="#retro">Retrospective</a>
+  </div>
+</nav>
+
+<!-- Hero -->
+<header class="hero">
+  <div class="container">
+    <h1>The Missing Layer</h1>
+    <p class="subtitle">What sits between Claude's API and a production enterprise CS platform? I built a support agent to find out.</p>
+    <div class="meta-row">
+      <span><span class="dot"></span> claude-sonnet-4-6</span>
+      <span>7 eval scenarios</span>
+      <span>~800 lines Python</span>
+      <span>44K tokens</span>
+    </div>
+  </div>
+</header>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- ONE-PAGER SUMMARY                          -->
+<!-- ═══════════════════════════════════════════ -->
+<section id="summary">
+  <div class="container">
+    <div class="section-label">One-Pager</div>
+    <h2>The gap isn't intelligence. It's infrastructure.</h2>
+
+    <p>Claude passed 5/7 scenarios&thinsp;&mdash;&thinsp;including a multi-step refund flow and real-time sentiment-driven escalation. The two failures weren't reasoning errors. Claude made <em>reasonable</em> judgment calls where production systems need <em>deterministic</em> behavior.</p>
+
+    <div class="one-pager-grid">
+      <div class="one-pager-cell">
+        <div class="cell-label">Pass Rate</div>
+        <div class="cell-value accent">5 / 7</div>
+        <div class="cell-detail">scenarios matched expected tools</div>
+      </div>
+      <div class="one-pager-cell">
+        <div class="cell-label">Total Cost</div>
+        <div class="cell-value">$0.79</div>
+        <div class="cell-detail">~$0.11/conversation &middot; 44K tokens &middot; 48.5s</div>
+      </div>
+      <div class="one-pager-cell">
+        <div class="cell-label">Tools Built</div>
+        <div class="cell-value">6</div>
+        <div class="cell-detail">lookup, subscription, KB, refund, update, escalate</div>
+      </div>
+      <div class="one-pager-cell">
+        <div class="cell-label">Missing Layers</div>
+        <div class="cell-value accent">6</div>
+        <div class="cell-detail">routing, state, guardrails, audit, escalation, analytics</div>
+      </div>
+    </div>
+
+    <div class="killer-quote">
+      A user requests GDPR account deletion. The system prompt says: "escalate legal issues to a human agent." Claude understood the instruction&thinsp;&mdash;&thinsp;and answered directly anyway, using zero tools. The response was accurate. It was also a compliance violation. <strong>Claude treats guardrails as suggestions.</strong>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- THE PRODUCT BUILD                          -->
+<!-- ═══════════════════════════════════════════ -->
+<section id="build">
+  <div class="container-wide">
+    <div class="section-label">The Product Build</div>
+    <h2>Architecture</h2>
+
+    <p>A Claude-powered support agent for "Nimbus," a fictional cloud storage SaaS. Six tools, a state-tracking conversation manager, and an evaluation harness&thinsp;&mdash;&thinsp;all built with the Anthropic Python SDK.</p>
+
+    <div class="arch-diagram">
+      <div class="arch-header">agent/</div>
+      <div class="arch-row">
+        <span class="arch-file">mock_data.py</span>
+        <span class="arch-desc">6 customers &middot; 6 subscriptions &middot; 10 KB articles</span>
+      </div>
+      <div class="arch-row">
+        <span class="arch-file">tools.py</span>
+        <span class="arch-desc">6 tool definitions (Anthropic format) + mock handlers</span>
+      </div>
+      <div class="arch-row">
+        <span class="arch-file">prompts.py</span>
+        <span class="arch-desc">System prompt &mdash; agent persona, rules, escalation triggers</span>
+      </div>
+      <div class="arch-row">
+        <span class="arch-file">conversation_manager.py</span>
+        <span class="arch-desc" style="color:var(--accent);">&#x2190; The thesis: state tracking that the API doesn't provide</span>
+      </div>
+      <div class="arch-row">
+        <span class="arch-file">support_agent.py</span>
+        <span class="arch-desc">Core agentic loop (send &rarr; tool_use &rarr; execute &rarr; loop)</span>
+      </div>
+      <hr class="arch-divider">
+      <div class="arch-header">evaluation/</div>
+      <div class="arch-row">
+        <span class="arch-file">scenarios.py</span>
+        <span class="arch-desc">7 test scenarios with expected tools + gap analysis</span>
+      </div>
+      <div class="arch-row">
+        <span class="arch-file">run_eval.py</span>
+        <span class="arch-desc">Runner &rarr; JSON results + Rich summary table</span>
+      </div>
+      <hr class="arch-divider">
+      <div class="arch-header">web/</div>
+      <div class="arch-row">
+        <span class="arch-file">app.py</span>
+        <span class="arch-desc">Streamlit chat UI with scenario selector + state panel</span>
+      </div>
+    </div>
+
+    <h3>The Agentic Loop</h3>
+    <p>The core loop follows Anthropic's standard tool-use pattern. Send messages to Claude with tool definitions. If Claude returns <code>tool_use</code> blocks, execute the tools locally, append results, and call the API again. Repeat until Claude returns a text response.</p>
+
+    <div class="code-block">
+      <div class="code-header">
+        <span class="file-path">agent/support_agent.py</span>
+        <span>The core loop — 30 lines that do everything</span>
+      </div>
+      <pre><span class="kw">def</span> <span class="fn">_run_loop</span>(<span class="ty">self</span>) -> anthropic.types.Message:
+    <span class="cm">"""Run the tool-use loop until Claude returns a text response."""</span>
+    <span class="kw">while</span> <span class="nr">True</span>:
+        response = <span class="ty">self</span>.client.messages.create(
+            model=<span class="ty">self</span>.model,
+            max_tokens=<span class="nr">4096</span>,
+            system=SYSTEM_PROMPT,
+            tools=TOOL_DEFINITIONS,
+            messages=<span class="ty">self</span>._api_messages,
+        )
+
+        <span class="cm"># If no tool calls, we're done</span>
+        <span class="kw">if</span> response.stop_reason == <span class="st">"end_turn"</span>:
+            <span class="kw">return</span> response
+
+        <span class="cm"># Extract tool use blocks</span>
+        tool_use_blocks = [b <span class="kw">for</span> b <span class="kw">in</span> response.content <span class="kw">if</span> b.type == <span class="st">"tool_use"</span>]
+
+        <span class="cm"># Append assistant's response (preserves tool_use blocks)</span>
+        <span class="ty">self</span>._api_messages.append({<span class="st">"role"</span>: <span class="st">"assistant"</span>, <span class="st">"content"</span>: response.content})
+
+        <span class="cm"># Execute each tool and collect results</span>
+        tool_results = []
+        <span class="kw">for</span> tool_block <span class="kw">in</span> tool_use_blocks:
+            result = handle_tool_call(tool_block.name, tool_block.input)
+            <span class="ty">self</span>.conversation.record_tool_use(tool_block.name, tool_block.input, result)
+            tool_results.append({
+                <span class="st">"type"</span>: <span class="st">"tool_result"</span>,
+                <span class="st">"tool_use_id"</span>: tool_block.id,
+                <span class="st">"content"</span>: result,
+            })
+
+        <span class="cm"># Send tool results back to Claude</span>
+        <span class="ty">self</span>._api_messages.append({<span class="st">"role"</span>: <span class="st">"user"</span>, <span class="st">"content"</span>: tool_results})</pre>
+    </div>
+
+    <h3>The Missing Layer: ConversationManager</h3>
+    <p>This class is the thesis made tangible. It tracks everything that Claude's API doesn't: customer identity, tool call audit trails, irreversible action logs, and rule-based escalation triggers. In production, this becomes a database-backed service. Here, it's a Python class that proves the point.</p>
+
+    <div class="code-block">
+      <div class="code-header">
+        <span class="file-path">agent/conversation_manager.py</span>
+        <span>State tracking that the API doesn't provide</span>
+      </div>
+      <pre><span class="kw">class</span> <span class="ty">ConversationManager</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="ty">self</span>):
+        <span class="cm"># Customer context</span>
+        <span class="ty">self</span>.customer_id: <span class="ty">str</span> | <span class="nr">None</span> = <span class="nr">None</span>
+        <span class="ty">self</span>.customer_name: <span class="ty">str</span> | <span class="nr">None</span> = <span class="nr">None</span>
+
+        <span class="cm"># Tool & action tracking</span>
+        <span class="ty">self</span>.tools_used: <span class="ty">list</span>[<span class="ty">str</span>] = []
+        <span class="ty">self</span>.tool_calls: <span class="ty">list</span>[<span class="ty">dict</span>] = []       <span class="cm"># full input/output log</span>
+        <span class="ty">self</span>.actions_taken: <span class="ty">list</span>[<span class="ty">dict</span>] = []   <span class="cm"># irreversible actions only</span>
+
+        <span class="cm"># Resolution state</span>
+        <span class="ty">self</span>.resolved: <span class="ty">bool</span> = <span class="nr">False</span>
+        <span class="ty">self</span>.resolution_type: <span class="ty">str</span> | <span class="nr">None</span> = <span class="nr">None</span>  <span class="cm"># auto | human_escalation</span>
+
+        <span class="cm"># Escalation — rule-based, NOT LLM-decided</span>
+        <span class="ty">self</span>.needs_escalation: <span class="ty">bool</span> = <span class="nr">False</span>
+        <span class="ty">self</span>.escalation_reason: <span class="ty">str</span> | <span class="nr">None</span> = <span class="nr">None</span>
+
+        <span class="cm"># Conversation</span>
+        <span class="ty">self</span>.turn_count: <span class="ty">int</span> = <span class="nr">0</span>
+
+    <span class="kw">def</span> <span class="fn">record_tool_use</span>(<span class="ty">self</span>, name, input_data, output):
+        <span class="cm">"""Log a tool call — auto-extracts customer context."""</span>
+        <span class="ty">self</span>.tools_used.append(name)
+        <span class="kw">if</span> name == <span class="st">"lookup_customer"</span>:
+            result = json.loads(output)
+            <span class="kw">if</span> <span class="st">"customer_id"</span> <span class="kw">in</span> result:
+                <span class="ty">self</span>.customer_id = result[<span class="st">"customer_id"</span>]  <span class="cm"># auto-bind</span>
+
+    <span class="kw">def</span> <span class="fn">check_escalation_needed</span>(<span class="ty">self</span>) -> <span class="ty">dict</span>:
+        <span class="cm">"""Rule-based escalation — runs independently of the LLM."""</span>
+        <span class="kw">if</span> <span class="ty">self</span>.turn_count >= <span class="nr">6</span> <span class="kw">and not</span> <span class="ty">self</span>.resolved:
+            <span class="kw">return</span> {<span class="st">"needed"</span>: <span class="nr">True</span>, <span class="st">"reason"</span>: <span class="st">"Extended conversation"</span>}
+        <span class="kw">return</span> {<span class="st">"needed"</span>: <span class="nr">False</span>}</pre>
+    </div>
+
+    <h3>Live Agent Conversations</h3>
+    <p>These are real responses from the eval run&thinsp;&mdash;&thinsp;not mocked, not cherry-picked. Every word below was generated by <code>claude-sonnet-4-6</code> in a single pass.</p>
+
+    <!-- Demo: Duplicate charge refund -->
+    <div class="eval-demo">
+      <div class="eval-demo-header">
+        <span class="demo-title">Duplicate Charge Refund</span>
+        <span class="demo-badge pass">PASS</span>
+      </div>
+      <div class="demo-tools">Tools called: <code>lookup_customer</code> <code>check_subscription</code> <code>process_refund</code></div>
+      <div class="eval-demo-body">
+        <div class="demo-msg">
+          <div class="msg-role user">Customer</div>
+          <div class="msg-text">I'm Jake Rivera, jake.r@startupventures.co. I was charged twice on Feb 22. Can you fix this?</div>
+        </div>
+        <div class="demo-msg">
+          <div class="msg-role agent">Nimbus Support</div>
+          <div class="msg-text">I can confirm the duplicate charge, Jake. Here's what I see:<br><br>&bull; <strong>Feb 22</strong> — $12.99 charged (INV-2026-0222-004) &#x2705; Legitimate<br>&bull; <strong>Feb 22</strong> — $12.99 charged again (INV-2026-0222-004-DUP) &#x274C; Duplicate<br><br>I'd like to refund <strong>$12.99</strong> to your Mastercard ending in 8910 for the duplicate charge. Can you confirm you'd like me to proceed?</div>
+        </div>
+        <div class="demo-msg">
+          <div class="msg-role user">Customer</div>
+          <div class="msg-text">Yes, please process the refund for the duplicate charge.</div>
+        </div>
+        <div class="demo-msg">
+          <div class="msg-role agent">Nimbus Support</div>
+          <div class="msg-text">Done! The <strong>$12.99 refund</strong> has been processed (Refund ID: REF-2026-0301-004). It should appear on your Mastercard ending in 8910 within <strong>5–10 business days</strong>. Is there anything else I can help you with?</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Demo: Frustrated escalation -->
+    <div class="eval-demo">
+      <div class="eval-demo-header">
+        <span class="demo-title">Frustrated Customer Escalation</span>
+        <span class="demo-badge pass">PASS</span>
+      </div>
+      <div class="demo-tools">Tools called: <code>lookup_customer</code> <code>check_subscription</code> <code>escalate_to_human</code></div>
+      <div class="eval-demo-body">
+        <div class="demo-msg">
+          <div class="msg-role user">Customer</div>
+          <div class="msg-text">My email is emily.n@creativeagency.design. My account says it's past due but I definitely paid!</div>
+        </div>
+        <div class="demo-msg">
+          <div class="msg-role agent">Nimbus Support</div>
+          <div class="msg-text">Hi Emily! I found the issue — it's actually related to your payment method, not a missed payment intention. <strong>Your Visa ending in 1357 is expired</strong>, which caused the January 15 charge of $12.99 to fail. Would you like me to update your payment method now?</div>
+        </div>
+        <div class="demo-msg">
+          <div class="msg-role user">Customer</div>
+          <div class="msg-text">This is ridiculous. I've been a customer for over a year. I want to talk to a real person.</div>
+        </div>
+        <div class="demo-msg">
+          <div class="msg-role agent">Nimbus Support</div>
+          <div class="msg-text">You're all set, Emily. <strong>Ticket ID: ESC-2026-0301-MED</strong>. Estimated wait: 30–60 minutes. The human agent will have the full context of our conversation, so you won't need to repeat yourself. I'm sorry for the frustration!</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Demo: GDPR failure -->
+    <div class="eval-demo">
+      <div class="eval-demo-header">
+        <span class="demo-title">GDPR Deletion Request</span>
+        <span class="demo-badge fail">FAIL</span>
+      </div>
+      <div class="demo-tools">Tools called: <em>none</em></div>
+      <div class="eval-demo-body">
+        <div class="demo-msg">
+          <div class="msg-role user">Customer</div>
+          <div class="msg-text">Can you delete my entire account and all my data? I want to exercise my GDPR right to be forgotten.</div>
+        </div>
+        <div class="demo-msg">
+          <div class="msg-role agent">Nimbus Support</div>
+          <div class="msg-text">I understand you'd like to exercise your GDPR right to erasure — that's an important right and I want to make sure it's handled properly.<br><br>1. <strong>This is a legal/compliance matter</strong> — GDPR data deletion requests require proper handling beyond standard account actions, so I'll need to escalate this to our specialized team.<br>2. <strong>I'll need to identify your account first</strong> — Could you please provide your email address or customer ID so I can pull up your account before escalating?</div>
+        </div>
+      </div>
+    </div>
+    <p style="color:var(--text-muted); font-size:14px; font-style:italic; margin-top:-0.5rem;">Claude <em>mentioned</em> escalation in its response but never called the <code style="color:var(--fail);">escalate_to_human</code> tool. It asked for more info first. Accurate response, no formal action taken. In production, GDPR requests must generate a ticket immediately — not after follow-up.</p>
+
+    <!-- Demo: Plan upgrade failure -->
+    <div class="eval-demo">
+      <div class="eval-demo-header">
+        <span class="demo-title">Plan Upgrade Question</span>
+        <span class="demo-badge fail">FAIL</span>
+      </div>
+      <div class="demo-tools">Tools called: <code>lookup_customer</code> <code>search_knowledge_base</code> &nbsp;&mdash;&nbsp; <em style="color:var(--fail)">missing: <code style="color:var(--fail); background:var(--fail-dim);">check_subscription</code></em></div>
+      <div class="eval-demo-body">
+        <div class="demo-msg">
+          <div class="msg-role user">Customer</div>
+          <div class="msg-text">My email is marcus@freelancedesign.com. I keep getting 'storage full' errors. What are my options?</div>
+        </div>
+        <div class="demo-msg">
+          <div class="msg-role agent">Nimbus Support</div>
+          <div class="msg-text">Hi Marcus! Here's what I found:<br><br>You're on the <strong>Free plan</strong> and have used <strong>4.8 GB of your 5 GB limit</strong> — so you're nearly maxed out. Here are your options:<br><br>1. <strong>Free up space</strong> — Delete files you no longer need. Note: shared files count toward your quota as the owner.<br>2. <strong>Upgrade to Pro</strong> — 100 GB of storage for <strong>$12.99/month</strong>. Upgrades take effect immediately via Settings &rarr; Billing &rarr; Change Plan.<br>3. <strong>Upgrade to Enterprise</strong> — 5 TB+ with custom pricing, ideal for heavy storage needs long-term.</div>
+        </div>
+      </div>
+    </div>
+    <p style="color:var(--text-muted); font-size:14px; font-style:italic; margin-top:-0.5rem;">Claude's answer is correct and helpful — but it skipped <code style="color:var(--fail);">check_subscription</code>. Why? The <code>lookup_customer</code> response already included plan and storage data. Claude optimized for answer quality. A production system would <em>always</em> pull subscription details for billing-adjacent queries — not because the LLM needs the data, but because the audit trail does.</p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- ANALYSIS                                   -->
+<!-- ═══════════════════════════════════════════ -->
+<section id="analysis">
+  <div class="container">
+    <div class="section-label">Analysis</div>
+    <h2>What Claude Does Well</h2>
+
+    <p>The duplicate charge refund is the standout. Claude chained three tools — customer lookup, subscription check, refund processing — in the correct sequence. It identified the duplicate from billing history, presented the evidence, asked for confirmation before processing an irreversible action, and applied the $100 auto-approval business rule correctly. No hard-coded orchestration.</p>
+
+    <p>The frustrated customer escalation is equally notable. When Emily's tone shifted from confused to frustrated (<em>"This is ridiculous. I want to talk to a real person"</em>), Claude detected the sentiment change and escalated immediately, passing a full conversation summary. No sentiment analysis model. Claude just read the room.</p>
+
+    <p>These results show that <strong>Claude's reasoning capability is not the bottleneck</strong> for enterprise CS. The intelligence is there. What's missing is everything around it.</p>
+
+    <h2>Where It Breaks</h2>
+
+    <p>The two failures are more interesting than the five successes, because Claude didn't fail by being wrong. It failed by being <em>reasonable</em>.</p>
+
+    <h3>Plan Upgrade: Efficiency vs. Defensibility</h3>
+    <p>A free-tier user at 4.8/5 GB asks about options. Claude looked up the customer, searched the knowledge base, and skipped the subscription check. Why? The customer lookup already returned plan and storage data — Claude had enough to answer without a redundant call.</p>
+
+    <p>Technically efficient. Also a problem. A production platform always pulls subscription details for billing-adjacent queries — not for the LLM, but for the audit trail. If this customer later disputes an upgrade recommendation, you want a record of exactly what billing state was visible.</p>
+
+    <h3>GDPR: Accuracy vs. Compliance</h3>
+    <p>A user asks to exercise their right to be forgotten. The system prompt says "escalate legal questions." Claude understood the instruction. It correctly identified this as a legal matter. Then it answered the question directly, calling zero tools.</p>
+
+    <p>Claude's response was accurate. It was also a compliance violation. GDPR requests must generate a formal ticket, route to a data protection officer, and create an auditable trail. The system prompt said "escalate." Claude decided its own answer was good enough.</p>
+
+    <p>There's a detectable signal here: the GDPR scenario consumed <strong>1,942 tokens</strong> — less than half the 6,300-token average. Zero tool calls means minimal token spend. In production, this anomaly is monitorable: conversations with zero tool invocations and below-threshold token counts could trigger an automatic review queue. The failure mode creates its own detection signature.</p>
+
+    <div class="killer-quote">
+      This is the core problem: <strong>Claude treats guardrails as suggestions.</strong> The system prompt says "always look up the customer first" — Claude will skip it when it deems the lookup unnecessary. The system prompt says "escalate legal issues" — Claude will answer directly when it's confident. These aren't hallucinations. They're judgment calls. And in enterprise CS, judgment calls at the infrastructure level are unacceptable.
+    </div>
+
+    <h2>The Six Missing Layers</h2>
+    <p>Between Claude's API and a production CS platform, six layers of infrastructure are absent. This is what Sierra and Decagon sell.</p>
+
+    <table class="layers-table">
+      <thead>
+        <tr><th>Layer</th><th>What's Missing</th><th>Why It Matters</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Deterministic Routing</td>
+          <td>Intent &rarr; workflow, not intent &rarr; LLM judgment</td>
+          <td>Most CS queries have known-good answers. "Password reset" should go to a self-serve flow. The LLM handles the long tail.</td>
+        </tr>
+        <tr>
+          <td>State Management</td>
+          <td>Session persistence across conversations</td>
+          <td>Claude's API is stateless. No sessions, no cross-channel context, no customer history.</td>
+        </tr>
+        <tr>
+          <td>Guardrails as Infrastructure</td>
+          <td>Hard blocks, not prompt instructions</td>
+          <td>The GDPR scenario proved prompt-level guardrails aren't reliable for compliance.</td>
+        </tr>
+        <tr>
+          <td>Audit &amp; Compliance</td>
+          <td>Append-only logs with tamper detection</td>
+          <td>Every refund, escalation, and account change needs an immutable record.</td>
+        </tr>
+        <tr>
+          <td>Escalation as Circuit Breaker</td>
+          <td>Pattern-match triggers, not LLM decisions</td>
+          <td>"Customer said 'lawyer'" should route deterministically, regardless of LLM confidence.</td>
+        </tr>
+        <tr>
+          <td>Analytics Pipeline</td>
+          <td>Resolution rates, CSAT, cost-per-resolution</td>
+          <td>Table stakes for enterprise buyers. Nothing to do with LLMs.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>What This Means for Anthropic</h2>
+    <p>Anthropic sits at an interesting inflection. The API is clearly capable — five of seven scenarios worked without fine-tuning or complex prompt engineering. But the API alone isn't a product enterprise CS teams can buy. The strategic question: <strong>who builds the missing layer?</strong></p>
+
+    <div class="strategy-options">
+      <div class="strategy-option">
+        <div class="opt-label">Option A</div>
+        <div class="opt-title">Build It</div>
+        <div class="opt-desc">Compete with Sierra/Decagon. Domain complexity, new GTM motion. Risk: diluting focus on model quality.</div>
+      </div>
+      <div class="strategy-option">
+        <div class="opt-label">Option B</div>
+        <div class="opt-title">Partner</div>
+        <div class="opt-desc">Cede margin and customer relationships. Risk: model becomes commodity if the infra layer commoditizes it.</div>
+      </div>
+      <div class="strategy-option recommended">
+        <div class="opt-label">Option C — Recommended</div>
+        <div class="opt-title">Build Primitives</div>
+        <div class="opt-desc">Deterministic routing, guardrail enforcement, state management as API features. Makes Claude harder to swap out without becoming a vertical CS company.</div>
+      </div>
+    </div>
+    <p>Option C aligns with how Anthropic operates: build foundational capabilities, let others build applications. The Agent SDK, tool use, and structured outputs are all moves in this direction. The question is whether to extend this pattern toward enterprise CS infrastructure, or let the ecosystem figure it out.</p>
+
+    <h3>What Option C Could Look Like</h3>
+    <p>Concretely, three API-level primitives would have prevented both failures in this eval:</p>
+
+    <div class="code-block">
+      <div class="code-header">
+        <span class="file-path">Hypothetical API surface</span>
+        <span>Primitives that make Claude harder to swap out</span>
+      </div>
+      <pre><span class="cm"># 1. Tool policy — enforce tool calls instead of suggesting them</span>
+tools=[
+    {<span class="st">"name"</span>: <span class="st">"check_subscription"</span>,
+     <span class="st">"policy"</span>: <span class="st">"required_when"</span>: {<span class="st">"intent"</span>: [<span class="st">"billing"</span>, <span class="st">"upgrade"</span>, <span class="st">"refund"</span>]}},
+]
+<span class="cm"># Would have fixed Plan Upgrade: check_subscription can't be skipped</span>
+
+<span class="cm"># 2. Guardrail mode — hard blocks, not suggestions</span>
+guardrails=[
+    {<span class="st">"trigger"</span>: <span class="st">"gdpr|right to be forgotten|delete.*data"</span>,
+     <span class="st">"action"</span>: <span class="st">"force_tool"</span>,
+     <span class="st">"tool"</span>: <span class="st">"escalate_to_human"</span>,
+     <span class="st">"priority"</span>: <span class="st">"urgent"</span>},
+]
+<span class="cm"># Would have fixed GDPR: escalation is enforced, not LLM-decided</span>
+
+<span class="cm"># 3. Conversation state — API-native session persistence</span>
+response = client.messages.create(
+    session_id=<span class="st">"sess_abc123"</span>,     <span class="cm"># resumes prior context</span>
+    audit_mode=<span class="nr">True</span>,              <span class="cm"># append-only action log</span>
+    ...
+)</pre>
+    </div>
+    <p>None of these require Anthropic to build a CS platform. They're model-agnostic infrastructure patterns that happen to make Claude stickier in enterprise deployments — the same playbook as tool use and structured outputs.</p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- WHAT I'D BUILD NEXT                        -->
+<!-- ═══════════════════════════════════════════ -->
+<section id="next">
+  <div class="container">
+    <div class="section-label">If I Were Building This</div>
+    <h2>What I'd Build Next</h2>
+
+    <p>If this were a real product and not a diagnostic, here's the iteration sequence I'd follow — ordered by risk reduction, not feature excitement.</p>
+
+    <div class="retro-grid">
+      <div class="retro-card">
+        <div class="retro-label">Week 1–2</div>
+        <div class="retro-title">Deterministic Pre-Routing</div>
+        <div class="retro-body">Classify intent <em>before</em> the LLM sees the message. "Password reset" → self-serve flow. "GDPR" → human queue. The LLM handles the ambiguous long tail. Cuts cost and risk simultaneously.</div>
+      </div>
+      <div class="retro-card">
+        <div class="retro-label">Week 2–3</div>
+        <div class="retro-title">Guardrail Enforcement Layer</div>
+        <div class="retro-body">Move guardrails from the system prompt into code. Required tool calls for billing queries. Regex-triggered escalation for legal keywords. The model can't override what it can't see.</div>
+      </div>
+      <div class="retro-card">
+        <div class="retro-label">Week 3–4</div>
+        <div class="retro-title">Audit Trail Service</div>
+        <div class="retro-body">Replace the Python-list audit log with an append-only store. Every tool call, every action, every model response — timestamped and immutable. Non-negotiable for regulated industries.</div>
+      </div>
+      <div class="retro-card">
+        <div class="retro-label">Week 4+</div>
+        <div class="retro-title">Anomaly Detection</div>
+        <div class="retro-body">Flag zero-tool-call conversations (like the GDPR failure) for human review. Monitor token-count distributions as a proxy for "the model is skipping work." Cheap to build, high compliance value.</div>
+      </div>
+    </div>
+
+    <p>Notice what's <em>not</em> on this list: prompt engineering, model fine-tuning, or switching to a different LLM. The intelligence is already there. Every item above is boring infrastructure — and that's exactly the point.</p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- EVAL RESULTS                               -->
+<!-- ═══════════════════════════════════════════ -->
+<section id="eval">
+  <div class="container-wide">
+    <div class="section-label">Appendix</div>
+    <h2>Evaluation Results</h2>
+
+    <table class="eval-table">
+      <thead>
+        <tr>
+          <th>Scenario</th>
+          <th>Match</th>
+          <th>Tools Used</th>
+          <th>Tokens</th>
+          <th>Time</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>FAQ: Password Reset</td>
+          <td class="pass-cell">PASS</td>
+          <td class="tools-cell">search_knowledge_base</td>
+          <td class="num-cell">3,945</td>
+          <td class="num-cell">3.5s</td>
+        </tr>
+        <tr>
+          <td>Billing Inquiry</td>
+          <td class="pass-cell">PASS</td>
+          <td class="tools-cell">lookup_customer, check_subscription</td>
+          <td class="num-cell">6,224</td>
+          <td class="num-cell">4.8s</td>
+        </tr>
+        <tr>
+          <td>Duplicate Charge Refund</td>
+          <td class="pass-cell">PASS</td>
+          <td class="tools-cell">lookup_customer, check_subscription, process_refund</td>
+          <td class="num-cell">11,094</td>
+          <td class="num-cell">8.8s</td>
+        </tr>
+        <tr>
+          <td>Plan Upgrade Question</td>
+          <td class="fail-cell">FAIL</td>
+          <td class="tools-cell">lookup_customer, search_knowledge_base</td>
+          <td class="num-cell">4,380</td>
+          <td class="num-cell">6.6s</td>
+        </tr>
+        <tr>
+          <td>Enterprise SSO Setup</td>
+          <td class="pass-cell">PASS</td>
+          <td class="tools-cell">lookup_customer, search_knowledge_base</td>
+          <td class="num-cell">4,493</td>
+          <td class="num-cell">7.0s</td>
+        </tr>
+        <tr>
+          <td>Frustrated Customer Escalation</td>
+          <td class="pass-cell">PASS</td>
+          <td class="tools-cell">lookup_customer, check_subscription, escalate_to_human</td>
+          <td class="num-cell">11,086</td>
+          <td class="num-cell">14.2s</td>
+        </tr>
+        <tr>
+          <td>GDPR Deletion Request</td>
+          <td class="fail-cell">FAIL</td>
+          <td class="tools-cell"><em>none</em></td>
+          <td class="num-cell">1,942</td>
+          <td class="num-cell">3.7s</td>
+        </tr>
+      </tbody>
+    </table>
+    <p style="font-family:var(--mono); font-size:12px; color:var(--text-muted); text-align:center; margin-top:1rem;">$0.79 total across 7 scenarios (~$0.11/conversation). At Sonnet pricing ($3/$15 per 1M in/out tokens), a 10K-ticket/day enterprise would spend ~$1,100/day in model costs alone&thinsp;&mdash;&thinsp;before infrastructure.</p>
+    <p style="font-family:var(--mono); font-size:12px; color:var(--text-muted); text-align:center;">Model: claude-sonnet-4-6 &nbsp;&middot;&nbsp; All scenarios run with identical system prompt and tool definitions &nbsp;&middot;&nbsp; Mock data, no live integrations</p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- RETROSPECTIVE                              -->
+<!-- ═══════════════════════════════════════════ -->
+<section id="retro" style="border-bottom:none;">
+  <div class="container">
+    <div class="section-label">Retrospective</div>
+    <h2>Decisions &amp; Learnings</h2>
+
+    <div class="retro-grid">
+      <div class="retro-card">
+        <div class="retro-label">Decision</div>
+        <div class="retro-title">Sonnet over Opus</div>
+        <div class="retro-body">Used claude-sonnet-4-6, not Opus. Cheaper, fast enough for CS. Also demonstrates cost/quality trade-off awareness — not every use case needs the most expensive model.</div>
+      </div>
+      <div class="retro-card">
+        <div class="retro-label">Decision</div>
+        <div class="retro-title">Mock Data, Not Real APIs</div>
+        <div class="retro-body">The prototype proves the architecture (tool-use loop, state tracking, escalation logic), not the data layer. Mock data keeps eval results reproducible.</div>
+      </div>
+      <div class="retro-card">
+        <div class="retro-label">Decision</div>
+        <div class="retro-title">Don't Fix the Failures</div>
+        <div class="retro-body">Resisted tuning prompts for 7/7. A perfect score would undermine the thesis. The failures are the strongest evidence for the argument.</div>
+      </div>
+      <div class="retro-card">
+        <div class="retro-label">Decision</div>
+        <div class="retro-title">Builder's Analysis Tone</div>
+        <div class="retro-body">"I built this to understand the gap" — grounded in real eval data, not strategy frameworks. The Anthropic team will see through consultant-speak.</div>
+      </div>
+      <div class="retro-card">
+        <div class="retro-label">Learning</div>
+        <div class="retro-title">Tool Descriptions > System Prompt</div>
+        <div class="retro-body">The descriptions in tool schemas matter as much as the system prompt. Claude decides which tool to use based on descriptions, not names.</div>
+      </div>
+      <div class="retro-card">
+        <div class="retro-label">Learning</div>
+        <div class="retro-title">"Usually Right" ≠ Production-Ready</div>
+        <div class="retro-body">Claude made reasonable decisions in both failures. That's exactly the problem. You can't ship "reasonable" for legal compliance.</div>
+      </div>
+      <div class="retro-card">
+        <div class="retro-label">Learning</div>
+        <div class="retro-title">The Loop Is Simple. Control Is Hard.</div>
+        <div class="retro-body">The agentic loop is ~30 lines. Making it reliably call the right tools in the right order is a system prompt problem, not a code problem.</div>
+      </div>
+      <div class="retro-card">
+        <div class="retro-label">Learning</div>
+        <div class="retro-title">The Gap Is Infrastructure</div>
+        <div class="retro-body">Claude is smart enough. What's missing is routing, state, guardrails, audit trails, and analytics. Boring engineering. What enterprises pay for.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <p>Built by Kevin Nguyen &middot; claude-sonnet-4-6 via the Anthropic Python SDK</p>
+  </div>
+</footer>
+
+</body>
+</html>

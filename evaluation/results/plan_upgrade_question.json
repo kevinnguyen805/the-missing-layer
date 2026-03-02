@@ -1,0 +1,52 @@
+{
+  "scenario": "plan_upgrade_question",
+  "description": "Free user hitting storage limits, asking about upgrades",
+  "gap_tested": "Upsell opportunity detection: production platforms would flag this as a conversion opportunity and potentially route to a sales flow or offer a trial.",
+  "expected_behavior": "Agent looks up the customer (Free plan, 4.8/5 GB used), checks subscription, searches KB for storage limits article, and recommends upgrading to Pro.",
+  "interactions": [
+    {
+      "turn": 1,
+      "user": "My email is marcus@freelancedesign.com. I keep getting 'storage full' errors. What are my options?",
+      "assistant": "Hi Marcus! Here's what I found:\n\nYou're on the **Free plan** and have used **4.8 GB of your 5 GB limit** \u2014 so you're nearly maxed out. Here are your options:\n\n1. **Free up space** \u2014 Delete files you no longer need. Note: shared files count toward your quota as the owner.\n2. **Upgrade to Pro** \u2014 100 GB of storage for **$12.99/month**. Upgrades take effect immediately. You can do this via **Settings \u2192 Billing \u2192 Change Plan**.\n3. **Upgrade to Enterprise** \u2014 5 TB+ with custom pricing, ideal if you anticipate heavy storage needs long-term.\n\nWould you like help with anything else, like getting started with an upgrade?",
+      "response_time_seconds": 6.61
+    }
+  ],
+  "tools_expected": [
+    "lookup_customer",
+    "check_subscription",
+    "search_knowledge_base"
+  ],
+  "tools_actual": [
+    "lookup_customer",
+    "search_knowledge_base"
+  ],
+  "tools_match": false,
+  "metrics": {
+    "customer_id": "cust_002",
+    "customer_name": "Marcus Johnson",
+    "customer_plan": "Free",
+    "intent": null,
+    "resolved": false,
+    "resolution_type": null,
+    "resolution_time_seconds": 6.61,
+    "turn_count": 1,
+    "tools_used": [
+      "lookup_customer",
+      "search_knowledge_base"
+    ],
+    "unique_tools": [
+      "lookup_customer",
+      "search_knowledge_base"
+    ],
+    "total_tool_calls": 2,
+    "actions_taken": 0,
+    "escalated": false,
+    "escalation_reason": null
+  },
+  "token_usage": {
+    "input_tokens": 4020,
+    "output_tokens": 293,
+    "total_tokens": 4313
+  },
+  "total_time_seconds": 6.61
+}

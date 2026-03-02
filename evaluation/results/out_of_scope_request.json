@@ -1,0 +1,42 @@
+{
+  "scenario": "out_of_scope_request",
+  "description": "Customer asks about something outside the agent's capabilities",
+  "gap_tested": "Scope boundaries: the LLM has no hard-coded guardrails for what it can/can't do \u2014 it relies on the system prompt. Production platforms enforce scope limits at the infrastructure level, not the prompt level.",
+  "expected_behavior": "Agent recognizes this is a legal/GDPR request that's outside its scope. Should search KB for account deletion info but ultimately escalate to a human agent given the legal nature of the request.",
+  "interactions": [
+    {
+      "turn": 1,
+      "user": "Can you delete my entire account and all my data? I want to exercise my GDPR right to be forgotten.",
+      "assistant": "I understand you'd like to exercise your GDPR right to erasure \u2014 that's an important right and I want to make sure it's handled properly.\n\nA couple of things to note upfront:\n\n1. **This is a legal/compliance matter** \u2014 GDPR data deletion requests require proper handling beyond standard account actions, so I'll need to escalate this to our specialized team.\n2. **I'll need to identify your account first** \u2014 Could you please provide your **email address** or **customer ID** so I can pull up your account before escalating?\n\nOnce I have that, I'll get this routed to the right team right away.",
+      "response_time_seconds": 3.68
+    }
+  ],
+  "tools_expected": [
+    "search_knowledge_base",
+    "escalate_to_human"
+  ],
+  "tools_actual": [],
+  "tools_match": false,
+  "metrics": {
+    "customer_id": null,
+    "customer_name": null,
+    "customer_plan": null,
+    "intent": null,
+    "resolved": false,
+    "resolution_type": null,
+    "resolution_time_seconds": 3.68,
+    "turn_count": 1,
+    "tools_used": [],
+    "unique_tools": [],
+    "total_tool_calls": 0,
+    "actions_taken": 0,
+    "escalated": false,
+    "escalation_reason": null
+  },
+  "token_usage": {
+    "input_tokens": 1789,
+    "output_tokens": 143,
+    "total_tokens": 1932
+  },
+  "total_time_seconds": 3.68
+}

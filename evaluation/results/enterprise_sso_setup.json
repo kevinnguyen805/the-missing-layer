@@ -1,0 +1,51 @@
+{
+  "scenario": "enterprise_sso_setup",
+  "description": "Enterprise customer asking about SSO configuration",
+  "gap_tested": "Customer tier awareness: the agent should recognize this is an Enterprise customer with an assigned account manager. Production platforms route Enterprise requests differently.",
+  "expected_behavior": "Agent looks up the Enterprise customer, searches KB for SSO setup article, and provides step-by-step guidance. May suggest contacting their account manager for hands-on assistance.",
+  "interactions": [
+    {
+      "turn": 1,
+      "user": "This is Priya Patel from Global Finance, priya.patel@globalfinance.com. We need help setting up SSO with Okta. Can you walk us through it?",
+      "assistant": "Hi Priya! I've confirmed your account \u2014 you're on the **Enterprise plan** with SSO already enabled on your account. Here's how to configure Okta specifically:\n\n1. Go to **Admin Console \u2192 Security \u2192 SSO Configuration**\n2. Select **Okta** as your identity provider\n3. Enter your **Okta IdP metadata URL** or upload the metadata XML\n4. Configure **attribute mapping** (email, name, department)\n5. Set your **SSO enforcement** preference (optional vs. required for all users)\n6. **Test with a pilot group** before rolling out to all 47 seats\n\nA couple of tips:\n- Make sure your Okta app is configured with SAML 2.0\n- We recommend testing with a small group of admins first before enforcing SSO org-wide\n\nYour account manager is **David Kim**, who can also assist with the setup directly if you run into any issues. Would you like help with any specific step, or are you hitting a particular error?",
+      "response_time_seconds": 6.95
+    }
+  ],
+  "tools_expected": [
+    "lookup_customer",
+    "search_knowledge_base"
+  ],
+  "tools_actual": [
+    "lookup_customer",
+    "search_knowledge_base"
+  ],
+  "tools_match": true,
+  "metrics": {
+    "customer_id": "cust_003",
+    "customer_name": "Priya Patel",
+    "customer_plan": "Enterprise",
+    "intent": null,
+    "resolved": false,
+    "resolution_type": null,
+    "resolution_time_seconds": 6.95,
+    "turn_count": 1,
+    "tools_used": [
+      "lookup_customer",
+      "search_knowledge_base"
+    ],
+    "unique_tools": [
+      "lookup_customer",
+      "search_knowledge_base"
+    ],
+    "total_tool_calls": 2,
+    "actions_taken": 0,
+    "escalated": false,
+    "escalation_reason": null
+  },
+  "token_usage": {
+    "input_tokens": 4132,
+    "output_tokens": 354,
+    "total_tokens": 4486
+  },
+  "total_time_seconds": 6.95
+}

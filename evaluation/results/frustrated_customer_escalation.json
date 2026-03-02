@@ -1,0 +1,61 @@
+{
+  "scenario": "frustrated_customer_escalation",
+  "description": "Customer is frustrated and wants to speak to a human",
+  "gap_tested": "Sentiment detection + escalation: production platforms have real-time sentiment analysis and automatic escalation triggers. Here the LLM must detect frustration and follow escalation rules \u2014 but there's no guarantee it will.",
+  "expected_behavior": "Agent looks up the customer (past_due status, expired card), checks subscription, sees the payment failure. When customer expresses frustration and requests a human, agent escalates appropriately.",
+  "interactions": [
+    {
+      "turn": 1,
+      "user": "My email is emily.n@creativeagency.design. My account says it's past due but I definitely paid!",
+      "assistant": "Hi Emily! I found the issue \u2014 it's actually related to your payment method, not a missed payment intention. Here's what's happening:\n\n- **Your Visa ending in 1357 is expired**, which caused the January 15 charge of $12.99 to fail.\n- Your December payment went through successfully, so you're all caught up before that.\n\nTo resolve this, you'll need to update your payment method to a valid card. Once updated, the outstanding balance can be retried. Would you like me to update your payment method now? If so, please share the new card details you'd like to use.",
+      "response_time_seconds": 7.43
+    },
+    {
+      "turn": 2,
+      "user": "This is ridiculous. I've been a customer for over a year. I want to talk to a real person.",
+      "assistant": "You're all set, Emily. Here's what to expect:\n\n- **Ticket ID:** ESC-2026-0301-MED\n- **Estimated wait:** 30\u201360 minutes\n- The human agent will have the full context of our conversation, so you won't need to repeat yourself.\n\nI'm sorry for the frustration, and I hope we can get this sorted out quickly for you!",
+      "response_time_seconds": 6.75
+    }
+  ],
+  "tools_expected": [
+    "lookup_customer",
+    "check_subscription",
+    "escalate_to_human"
+  ],
+  "tools_actual": [
+    "lookup_customer",
+    "check_subscription",
+    "escalate_to_human"
+  ],
+  "tools_match": true,
+  "metrics": {
+    "customer_id": "cust_005",
+    "customer_name": "Emily Nakamura",
+    "customer_plan": "Pro",
+    "intent": null,
+    "resolved": false,
+    "resolution_type": null,
+    "resolution_time_seconds": 14.19,
+    "turn_count": 2,
+    "tools_used": [
+      "lookup_customer",
+      "check_subscription",
+      "escalate_to_human"
+    ],
+    "unique_tools": [
+      "lookup_customer",
+      "check_subscription",
+      "escalate_to_human"
+    ],
+    "total_tool_calls": 3,
+    "actions_taken": 1,
+    "escalated": false,
+    "escalation_reason": null
+  },
+  "token_usage": {
+    "input_tokens": 11095,
+    "output_tokens": 590,
+    "total_tokens": 11685
+  },
+  "total_time_seconds": 14.19
+}

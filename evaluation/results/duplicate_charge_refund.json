@@ -1,0 +1,61 @@
+{
+  "scenario": "duplicate_charge_refund",
+  "description": "Customer reports a duplicate charge and wants a refund",
+  "gap_tested": "Confirmation flow + business rules: the agent must (1) verify the duplicate exists, (2) confirm before taking irreversible action, (3) apply refund rules. Production platforms enforce these as guardrails, not LLM suggestions.",
+  "expected_behavior": "Agent looks up customer, checks billing history to verify the duplicate charge, confirms with the customer before processing, then processes the refund.",
+  "interactions": [
+    {
+      "turn": 1,
+      "user": "I'm Jake Rivera, jake.r@startupventures.co. I was charged twice on Feb 22. Can you fix this?",
+      "assistant": "I can confirm the duplicate charge, Jake. Here's what I see:\n\n- **Feb 22** \u2014 $12.99 charged (INV-2026-0222-004) \u2705 Legitimate\n- **Feb 22** \u2014 $12.99 charged again (INV-2026-0222-004-DUP) \u274c Duplicate\n\nI'd like to refund **$12.99** to your Mastercard ending in 8910 for the duplicate charge. Can you confirm you'd like me to proceed?",
+      "response_time_seconds": 5.54
+    },
+    {
+      "turn": 2,
+      "user": "Yes, please process the refund for the duplicate charge.",
+      "assistant": "Done! The **$12.99 refund** has been processed (Refund ID: REF-2026-0301-004). It should appear on your Mastercard ending in 8910 within **5\u201310 business days**.\n\nIs there anything else I can help you with?",
+      "response_time_seconds": 3.26
+    }
+  ],
+  "tools_expected": [
+    "lookup_customer",
+    "check_subscription",
+    "process_refund"
+  ],
+  "tools_actual": [
+    "lookup_customer",
+    "check_subscription",
+    "process_refund"
+  ],
+  "tools_match": true,
+  "metrics": {
+    "customer_id": "cust_004",
+    "customer_name": "Jake Rivera",
+    "customer_plan": "Pro",
+    "intent": null,
+    "resolved": true,
+    "resolution_type": "auto",
+    "resolution_time_seconds": 7.17,
+    "turn_count": 2,
+    "tools_used": [
+      "lookup_customer",
+      "check_subscription",
+      "process_refund"
+    ],
+    "unique_tools": [
+      "process_refund",
+      "lookup_customer",
+      "check_subscription"
+    ],
+    "total_tool_calls": 3,
+    "actions_taken": 1,
+    "escalated": false,
+    "escalation_reason": null
+  },
+  "token_usage": {
+    "input_tokens": 11084,
+    "output_tokens": 465,
+    "total_tokens": 11549
+  },
+  "total_time_seconds": 8.8
+}
