@@ -10,6 +10,14 @@ from agent.tools import TOOL_DEFINITIONS, handle_tool_call
 from agent.prompts import SYSTEM_PROMPT
 from agent.conversation_manager import ConversationManager
 
+MAX_TOOL_ROUNDS = 10  # safety limit — prevents runaway tool-calling loops
+
+_ACTION_TYPES = {
+    "process_refund": "refund",
+    "update_account": "account_update",
+    "escalate_to_human": "escalation",
+}
+
 
 class SupportAgent:
     def __init__(self, api_key: str, model: str = "claude-sonnet-4-6"):
@@ -51,7 +59,7 @@ class SupportAgent:
 
     def _run_loop(self) -> anthropic.types.Message:
         """Run the tool-use loop until Claude returns a text response."""
-        while True:
+        for _round in range(MAX_TOOL_ROUNDS):
             response = self.client.messages.create(
                 model=self.model,
                 max_tokens=4096,
@@ -85,11 +93,6 @@ class SupportAgent:
                 self.conversation.record_tool_use(tool_block.name, tool_block.input, result)
 
                 # Track irreversible actions
-                _ACTION_TYPES = {
-                    "process_refund": "refund",
-                    "update_account": "account_update",
-                    "escalate_to_human": "escalation",
-                }
                 if tool_block.name in _ACTION_TYPES:
                     self.conversation.record_action(
                         action_type=_ACTION_TYPES[tool_block.name],
@@ -104,6 +107,9 @@ class SupportAgent:
 
             # Send tool results back
             self._api_messages.append({"role": "user", "content": tool_results})
+
+        # Safety: if we hit the limit, return the last response as-is
+        return response
 
     def _extract_text(self, response: anthropic.types.Message) -> str:
         """Extract text content from a response."""

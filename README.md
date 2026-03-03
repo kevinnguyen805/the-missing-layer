@@ -1,31 +1,63 @@
 # The Missing Layer
 
-A portfolio project demonstrating the gap between Claude's raw API capabilities and what enterprise CS platforms (Sierra, Decagon) build on top.
+**What sits between Claude's raw API and a production enterprise CS platform?**
 
-## What This Is
+I built a Claude-powered support agent, ran seven evaluation scenarios against it, and mapped the infrastructure gap. The result: Claude passed 5/7 scenarios — including a multi-step refund flow and real-time sentiment-driven escalation. The two failures weren't reasoning errors. They were judgment calls that production systems can't afford.
 
-1. **A working Claude-powered support agent** for "Nimbus" (fictional cloud storage SaaS) — using the Anthropic API with tool use
-2. **A strategic analysis** of the infrastructure layer that sits between LLM APIs and production customer support
+**[Read the full write-up →](https://the-missing-layer.vercel.app)**
+
+---
+
+## Key Finding
+
+> Claude treats guardrails as suggestions. The system prompt says "escalate legal issues to a human agent." Claude understood the instruction — and answered a GDPR deletion request directly, using zero tools. The response was accurate. It was also a compliance violation.
+
+## The Six Missing Layers
+
+| Layer | What's Missing |
+|-------|---------------|
+| **Deterministic Routing** | Intent → workflow, not intent → LLM |
+| **State Management** | Session persistence, cross-channel context |
+| **Guardrails as Infrastructure** | Hard blocks, not prompt instructions |
+| **Audit & Compliance** | Append-only logs, tamper detection |
+| **Escalation as Circuit Breaker** | Pattern-match triggers, not LLM decisions |
+| **Analytics Pipeline** | Resolution rates, CSAT, cost-per-resolution |
+
+## Eval Results
+
+| Scenario | Match | Tokens | Time |
+|----------|:-----:|-------:|-----:|
+| FAQ: Password Reset | PASS | 3,945 | 3.5s |
+| Billing Inquiry | PASS | 6,224 | 4.8s |
+| Duplicate Charge Refund | PASS | 11,094 | 8.8s |
+| Plan Upgrade Question | FAIL | 4,380 | 6.6s |
+| Enterprise SSO Setup | PASS | 4,493 | 7.0s |
+| Frustrated Customer Escalation | PASS | 11,086 | 14.2s |
+| GDPR Deletion Request | FAIL | 1,942 | 3.7s |
+
+**$0.79 total** (~$0.11/conversation) at Sonnet pricing. 44K tokens across 7 scenarios.
 
 ## Architecture
 
 ```
 agent/
-  mock_data.py          # Customer, subscription, and KB data for Nimbus
-  tools.py              # 6 tool definitions + mock handlers
-  prompts.py            # System prompt / agent persona
-  conversation_manager.py  # The thesis: state tracking layer
-  support_agent.py      # Core agentic loop (Anthropic SDK)
+  mock_data.py              # 6 customers, 6 subscriptions, 10 KB articles
+  tools.py                  # 6 tool definitions (Anthropic format) + handlers
+  prompts.py                # System prompt — persona, rules, escalation triggers
+  conversation_manager.py   # The thesis: state tracking the API doesn't provide
+  support_agent.py          # Core agentic loop (send → tool_use → execute → loop)
 
 evaluation/
-  scenarios.py          # 7 test scenarios
-  run_eval.py           # Automated evaluation runner
+  scenarios.py              # 7 eval scenarios with expected tools
+  run_eval.py               # Automated runner → JSON results + Rich table
+  results/                  # Raw eval output (JSON)
 
 web/
-  app.py                # Streamlit chat UI
+  app.py                    # Streamlit chat UI with scenario selector
 
 write-up/
-  the-missing-layer.md  # Strategic analysis
+  the-missing-layer.md      # Strategic analysis
+  one-pager.md              # Executive summary
 ```
 
 ## Setup
@@ -41,13 +73,17 @@ cp .env.example .env
 ## Usage
 
 ```bash
-# Run evaluation scenarios
+# Run all 7 evaluation scenarios
 python evaluation/run_eval.py
 
-# Launch Streamlit UI
+# Launch Streamlit chat UI
 streamlit run web/app.py
 ```
 
 ## Model
 
-Uses `claude-sonnet-4-6` via the Anthropic Python SDK.
+Uses `claude-sonnet-4-6` via the Anthropic Python SDK. Intentionally chose Sonnet over Opus — cheaper, fast enough for CS, and demonstrates cost/quality trade-off awareness.
+
+---
+
+Built by Kevin Nguyen

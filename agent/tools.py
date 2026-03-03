@@ -197,9 +197,12 @@ def _handle_search_knowledge_base(input_data: dict) -> str:
 
     scored = []
     for article in KNOWLEDGE_BASE:
-        score = sum(1 for kw in article["keywords"] if kw in query or kw in query_words)
-        # Also check for partial matches in the query string
-        score += sum(0.5 for kw in article["keywords"] if kw in query and kw not in query_words)
+        score = 0
+        for kw in article["keywords"]:
+            if kw in query_words:
+                score += 1        # exact word match
+            elif kw in query:
+                score += 0.5      # substring / multi-word phrase match
         if score > 0:
             scored.append((score, article))
 

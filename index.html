@@ -4,6 +4,20 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>The Missing Layer</title>
+
+<!-- OG / Social -->
+<meta name="description" content="What sits between Claude's API and a production enterprise CS platform? I built a support agent to find out. 5/7 eval pass rate, 44K tokens, $0.79 total.">
+<meta property="og:title" content="The Missing Layer">
+<meta property="og:description" content="What sits between Claude's API and a production enterprise CS platform? I built a support agent to find out.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://the-missing-layer.vercel.app">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="The Missing Layer">
+<meta name="twitter:description" content="Claude passed 5/7 CS scenarios. The two failures are more interesting than the five successes.">
+
+<!-- Inline SVG favicon — green layer stack -->
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect y='20' width='80' height='12' rx='3' fill='%233ecf8e' opacity='.3'/><rect x='10' y='44' width='80' height='12' rx='3' fill='%233ecf8e' opacity='.6'/><rect x='5' y='68' width='80' height='12' rx='3' fill='%233ecf8e'/></svg>">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <style>
@@ -621,6 +635,19 @@ footer a {
   nav .nav-links { gap: 0.75rem; font-size: 11px; }
   .arch-row { flex-direction: column; gap: 0.25rem; }
   .arch-file { min-width: 0; }
+
+  /* Horizontal scroll for data tables on mobile */
+  .layers-table,
+  .eval-table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .layers-table td:first-child { white-space: normal; min-width: 120px; }
+  .eval-table td:first-child { white-space: nowrap; }
+
+  /* Tighten nav on small screens */
+  nav { padding: 0 1rem; }
+  nav .nav-links { flex-wrap: wrap; }
+
+  /* Code blocks: prevent overflow */
+  .code-block pre { font-size: 11px; }
 }
 </style>
 </head>
@@ -965,7 +992,7 @@ footer a {
     </div>
 
     <h2>The Six Missing Layers</h2>
-    <p>Between Claude's API and a production CS platform, six layers of infrastructure are absent. This is what Sierra and Decagon sell.</p>
+    <p>Between Claude's API and a production CS platform, six layers of infrastructure are absent. This is the gap that companies like Sierra and Decagon have built their businesses around.</p>
 
     <table class="layers-table">
       <thead>
@@ -1012,12 +1039,12 @@ footer a {
       <div class="strategy-option">
         <div class="opt-label">Option A</div>
         <div class="opt-title">Build It</div>
-        <div class="opt-desc">Compete with Sierra/Decagon. Domain complexity, new GTM motion. Risk: diluting focus on model quality.</div>
+        <div class="opt-desc">Build the full CS platform. Domain complexity, new GTM motion. Risk: diluting focus on model quality.</div>
       </div>
       <div class="strategy-option">
         <div class="opt-label">Option B</div>
         <div class="opt-title">Partner</div>
-        <div class="opt-desc">Cede margin and customer relationships. Risk: model becomes commodity if the infra layer commoditizes it.</div>
+        <div class="opt-desc">Cede margin and customer relationships to platform partners. Risk: if the infrastructure layer abstracts away model differences, switching costs drop and Claude competes on price alone.</div>
       </div>
       <div class="strategy-option recommended">
         <div class="opt-label">Option C — Recommended</div>

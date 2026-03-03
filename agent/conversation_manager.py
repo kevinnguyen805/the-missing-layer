@@ -72,6 +72,28 @@ class ConversationManager:
             except (json.JSONDecodeError, KeyError):
                 pass
 
+        # Infer intent from tool usage patterns
+        self._update_intent(name, input_data)
+
+    def _update_intent(self, tool_name: str, input_data: dict) -> None:
+        """Infer intent from tool usage — a simple heuristic, not a classifier.
+        In production, this would be a dedicated intent classification model
+        that runs *before* the LLM sees the message (deterministic routing)."""
+        _TOOL_INTENTS = {
+            "process_refund": ("billing_refund", 0.95),
+            "check_subscription": ("billing_inquiry", 0.80),
+            "escalate_to_human": ("escalation", 0.90),
+            "update_account": ("account_management", 0.85),
+            "search_knowledge_base": ("information_request", 0.60),
+            "lookup_customer": ("account_lookup", 0.50),
+        }
+        if tool_name in _TOOL_INTENTS:
+            intent, confidence = _TOOL_INTENTS[tool_name]
+            # Higher-signal tools override lower-signal ones
+            if confidence > self.confidence:
+                self.intent = intent
+                self.confidence = confidence
+
     def record_action(self, action_type: str, details: dict) -> None:
         """Log an irreversible action (refund, account update, escalation)."""
         self.actions_taken.append({

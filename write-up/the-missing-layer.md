@@ -46,7 +46,7 @@ This is the core problem: **Claude treats guardrails as suggestions.** The syste
 
 ## The Six Missing Layers
 
-Between Claude's API and a production CS platform, six layers of infrastructure are absent. This is what Sierra and Decagon sell.
+Between Claude's API and a production CS platform, six layers of infrastructure are absent. This is the gap that companies like Sierra and Decagon have built their businesses around.
 
 **1. Deterministic Routing.** Production platforms classify intent first, then route to a workflow — not to the LLM. "Password reset" goes to a self-serve flow. "Billing dispute over $500" goes directly to a human queue. The LLM handles the long tail of ambiguous requests. In my prototype, every request goes to Claude. That's expensive, slow, and unpredictable for queries that have known-good answers.
 
@@ -68,9 +68,9 @@ Anthropic sits at an interesting inflection point with enterprise CS. The API is
 
 The strategic question is: **who builds the missing layer?**
 
-**Option A: Anthropic builds it.** The Agent SDK is a step in this direction — it adds tools, permissions, and hooks on top of the API. But CS-specific infrastructure (intent routing, compliance guardrails, CSAT analytics) is domain-specific. Building it means competing with Sierra and Decagon, who are already deeply embedded with enterprise customers. It also means taking on the go-to-market complexity of selling to CS leaders, not developers.
+**Option A: Anthropic builds it.** The Agent SDK is a step in this direction — it adds tools, permissions, and hooks on top of the API. But CS-specific infrastructure (intent routing, compliance guardrails, CSAT analytics) is domain-specific. Building the full platform means taking on the go-to-market complexity of selling to CS leaders, not developers.
 
-**Option B: Anthropic partners.** Position the API as the intelligence layer and let platforms like Sierra build the infrastructure. This preserves Anthropic's focus on model quality while ceding margin and customer relationships to intermediaries. The risk: if the infrastructure layer commoditizes the model layer ("any LLM works here"), Anthropic loses pricing power.
+**Option B: Anthropic partners.** Position the API as the intelligence layer and let platforms build the infrastructure on top. This preserves Anthropic's focus on model quality while ceding margin and customer relationships to intermediaries. The risk: if the infrastructure layer abstracts away model differences — routing, guardrails, state management all sit above the LLM — then switching costs drop. The platform becomes the product, and the model competes on price alone.
 
 **Option C: Anthropic builds primitives.** Not the full platform, but specific capabilities that sit between the raw API and the platform layer — deterministic tool routing, built-in guardrail enforcement, conversation state management, structured audit logging. This makes it easier to build platforms on top of Claude (and harder to swap in a competitor), without requiring Anthropic to become a vertical CS company.
 
